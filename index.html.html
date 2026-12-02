@@ -1,0 +1,43 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GTA VI Fan Map</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101b22;color:#eef6f3;font-family:Arial,sans-serif}header{padding:25px 5%;background:linear-gradient(110deg,#16414b,#28716b,#9b5966)}h1{font-size:clamp(2rem,5vw,3.8rem);margin:18px 0 6px}.muted{color:#afc4c0}main{max-width:1400px;margin:auto;padding:20px}.warning{background:#39301e;color:#ffe4a0;border:1px solid #806b3e;padding:12px;border-radius:10px;margin-bottom:15px}.layout{display:grid;grid-template-columns:1fr 310px;gap:15px}.panel{background:#172832;border:1px solid #36515b;border-radius:14px;overflow:hidden}.tools{display:flex;gap:8px;padding:12px;flex-wrap:wrap}.tools input{flex:1;min-width:180px;padding:11px;border-radius:8px;border:1px solid #45606a;background:#0e1b22;color:white}.tools button,.filters button{padding:9px 12px;border-radius:8px;border:1px solid #45606a;background:#263e49;color:white;cursor:pointer}.filters{display:flex;gap:6px;flex-wrap:wrap}.filters button.active{background:#59ddc9;color:#092522}.map{background:#70b9b3}.map svg{width:100%;display:block}.side{padding:15px}.places{display:grid;gap:7px;max-height:270px;overflow:auto;margin:12px 0}.place{display:flex;gap:9px;align-items:center;text-align:left;background:#10212a;border:1px solid #38515b;border-radius:9px;color:white;padding:10px;cursor:pointer}.place.selected{border-color:#5de0d0}.place small{display:block;color:#a9bfbd;margin-top:3px}.detail{background:#10212a;border:1px solid #38515b;border-radius:10px;padding:13px;min-height:120px}.detail p{color:#afc4c0;line-height:1.45}.pin{cursor:pointer}.pin circle{stroke:white;stroke-width:2;filter:drop-shadow(0 3px 3px #234)}.pin.active circle,.pin:hover circle{stroke:#ffd166;stroke-width:5}.pin text{text-anchor:middle;dominant-baseline:central;font-size:13px;pointer-events:none}.caption,footer{padding:12px;color:#a9bfbd;font-size:12px}@media(max-width:850px){.layout{grid-template-columns:1fr}.side{order:2}} 
+</style></head><body>
+<header><b>🌴 GTA VI FAN MAP</b><h1>Entdecke Leonida.</h1><div>Interaktive Fan-Karte mit Shops, Restaurants, Fahrzeug-Orten und Sehenswürdigkeiten.</div></header>
+<main><div class="warning">⚠️ <b>Fan-Konzept:</b> Dies ist keine offizielle GTA-VI-Karte. Die Karte ist schematisch; die Standorte sind Beispiele bzw. nicht offiziell bestätigt.</div>
+<div class="layout"><section class="panel"><div class="tools"><input id="q" placeholder="🔎 Ort oder Laden suchen …"><button id="reset">Alle anzeigen</button><button id="plus">＋</button><button id="minus">−</button></div>
+<div class="map"><svg id="map" viewBox="0 0 900 620" aria-label="Schematische Karte von Leonida">
+<defs><pattern id="sea" width="38" height="28" patternUnits="userSpaceOnUse"><path d="M0 14q10-9 19 0t19 0" fill="none" stroke="#a9d8d0" opacity=".6"/></pattern></defs><rect width="900" height="620" fill="#70b9b3"/><rect width="900" height="620" fill="url(#sea)"/>
+<path d="M50 0H840l-35 65 30 55-55 45 30 65-65 50 10 55-70 55-25 70-70 30-65-35-70 25-65-45-70 20-40-55-65-5-40-55-65-25-15-65-40-50 30-65-25-60Z" fill="#d7d99d" stroke="#f4e8bd" stroke-width="7"/>
+<path d="M270 400q90 35 175 10t175 35l75 60q-70 70-160 45l-100-10-100-45Z" fill="#d7d99d" stroke="#f4e8bd" stroke-width="6"/>
+<path d="M145 70q90-45 175 15l-30 100-100 20-70-65Z M460 65q100-40 185 20l-30 90-95 25-70-65Z M365 245q100-45 175 10l-25 100-95 25-65-60Z" fill="#a5c17e"/>
+<g fill="none" stroke="#f4dfb2" stroke-width="7" stroke-linecap="round"><path d="M90 245q180-40 300 20t300-75"/><path d="M300 70q45 140 10 220t65 180q70 65 160 55"/><path d="M540 100q-35 130 25 205t75 170"/><path d="M180 350q180-40 390 35"/></g>
+<g fill="#365b50" font-family="Arial" font-weight="bold"><text x="355" y="215" font-size="24">LEONIDA</text><text x="160" y="120" font-size="13">NORDWESTEN</text><text x="550" y="100" font-size="13">NORDOSTEN</text><text x="400" y="310" font-size="13">KEYS</text></g><text x="80" y="135" fill="#e2f5ee" font-style="italic" font-size="20">GULF OF MEXICO</text><g id="pins"></g></svg></div><div class="caption">Marker anklicken oder rechts einen Standort auswählen. ＋ / − zum Zoomen.</div></section>
+<aside class="panel side"><h3>Standorte entdecken</h3><div class="filters" id="filters"><button class="active" data-c="Alle">Alle</button><button data-c="Shop">🛍️ Shops</button><button data-c="Essen">🍔 Essen</button><button data-c="Fahrzeug">🚗 Fahrzeuge</button><button data-c="Ort">📍 Orte</button></div><p class="muted" id="count"></p><div class="places" id="places"></div><div class="detail" id="detail"><b>📍 Wähle einen Marker</b><p>Klicke auf einen Punkt auf der Karte, um Details zu sehen.</p></div></aside></div></main>
+<footer>Fan-Projekt, nicht mit Rockstar Games verbunden. GTA und zugehörige Marken gehören ihren Rechteinhabern.</footer>
+<script>
+const data=[
+[1,"Vice City – Downtown","Ort","🏙️",510,270,"Schematischer Stadtbereich als Orientierungspunkt."],
+[2,"Kleidungsgeschäft","Shop","👕",545,295,"Beispiel-Eintrag für einen möglichen Kleidungsladen."],
+[3,"24/7 Supermarkt","Shop","🛒",475,250,"Platzhalter für einen Supermarkt."],
+[4,"Waffenladen","Shop","🎯",590,245,"Beispiel-Kategorie; Standort nicht bestätigt."],
+[5,"Fast-Food-Restaurant","Essen","🍔",440,315,"Platzhalter für ein Restaurant oder einen Imbiss."],
+[6,"Tankstelle","Fahrzeug","⛽",360,260,"Beispielhafter Service-Punkt an einer Hauptstraße."],
+[7,"Autowerkstatt","Fahrzeug","🔧",640,350,"Platzhalter für eine Werkstatt."],
+[8,"Flughafen – Konzept","Ort","✈️",700,175,"Schematischer Orientierungspunkt, nicht offiziell bestätigt."],
+[9,"Strandpromenade","Ort","🏖️",650,430,"Küstenbereich als Fan-Karten-Markierung."],
+[10,"Kiosk am Hafen","Shop","🏪",730,390,"Beispielhafter kleiner Laden am Wasser."],
+[11,"Diner","Essen","🥤",400,350,"Platzhalter für ein Café oder einen Diner."],
+[12,"Autohaus","Fahrzeug","🚘",300,325,"Beispiel-Eintrag für einen Fahrzeughändler."],
+[13,"Nationalpark – Konzept","Ort","🌴",220,140,"Grünfläche als Natur- und Erkundungsbereich."],
+[14,"Küstenladen","Shop","🕶️",590,480,"Platzhalter für einen Shop in Küstennähe."]
+];
+let category="Alle",chosen=null,zoom=1;const pins=document.getElementById("pins"),list=document.getElementById("places"),detail=document.getElementById("detail");
+function matches(p){let q=document.getElementById("q").value.toLowerCase();return(category==="Alle"||p[2]===category)&&(!q||(p[1]+" "+p[2]).toLowerCase().includes(q))}
+function render(){pins.innerHTML="";list.innerHTML="";let shown=data.filter(matches);document.getElementById("count").textContent=shown.length+" Standorte";
+shown.forEach(p=>{let g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("class","pin"+(chosen===p[0]?" active":""));g.setAttribute("transform",`translate(${p[4]} ${p[5]})`);g.innerHTML=`<circle r="18" fill="${p[2]==="Shop"?"#ff5d83":p[2]==="Essen"?"#ffd166":p[2]==="Fahrzeug"?"#6aaeff":"#5de0d0"}"/><text y="1">${p[3]}</text>`;g.onclick=()=>select(p);pins.appendChild(g);
+let b=document.createElement("button");b.className="place"+(chosen===p[0]?" selected":"");b.innerHTML=`<span>${p[3]}</span><span><b>${p[1]}</b><small>${p[2]} · ${p[6].includes("Platzhalter")||p[6].includes("Beispiel")?"Nicht bestätigt":"Fan-Konzept"}</small></span>`;b.onclick=()=>select(p);list.appendChild(b)})}
+function select(p){chosen=p[0];detail.innerHTML=`<b>${p[3]} ${p[1]}</b><p>${p[6]}</p><small class="muted">${p[2]} · Fan-Konzept / nicht offiziell bestätigt</small>`;render()}
+document.getElementById("q").oninput=render;document.getElementById("filters").onclick=e=>{let b=e.target.closest("button[data-c]");if(!b)return;category=b.dataset.c;document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x===b));render()};
+document.getElementById("reset").onclick=()=>{category="Alle";document.getElementById("q").value="";document.querySelectorAll(".filters button").forEach(x=>x.classList.toggle("active",x.dataset.c==="Alle"));render()};
+function changeZoom(n){zoom=Math.max(.8,Math.min(1.6,zoom+n));let m=document.getElementById("map");m.style.width=(zoom*100)+"%";m.style.marginLeft=zoom>1?(-(zoom-1)*50)+"%":"0"}document.getElementById("plus").onclick=()=>changeZoom(.1);document.getElementById("minus").onclick=()=>changeZoom(-.1);render();
+</script></body></html>
